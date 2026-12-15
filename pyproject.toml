@@ -1,0 +1,14 @@
+[project]
+name = "hybrid-multi-robot-nav"
+version = "0.1.0"
+description = "Multi-robot differential-drive crowd navigation using MuJoCo, Gymnasium, and Stable-Baselines3"
+requires-python = ">=3.10"
+dependencies = [
+    "mujoco",
+    "gymnasium",
+    "numpy",
+    "scipy",
+    "matplotlib",
+    "torch",
+    "stable-baselines3",
+]

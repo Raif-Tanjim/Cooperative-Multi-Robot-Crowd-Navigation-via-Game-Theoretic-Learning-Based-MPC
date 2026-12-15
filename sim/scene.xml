@@ -1,0 +1,102 @@
+<mujoco model="turtlebot3_7robot_showcase_arena">
+  <compiler angle="radian" autolimits="true"/>
+
+  <option timestep="0.002" gravity="0 0 -9.81" integrator="discrete" cone="elliptic" impratio="10"/>
+
+  <visual>
+    <global offwidth="1280" offheight="960" azimuth="115" elevation="-42"/>
+    <headlight diffuse="0.55 0.55 0.55" ambient="0.30 0.30 0.32" specular="0.10 0.10 0.10"/>
+    <rgba haze="0.12 0.18 0.25 1"/>
+    <map znear="0.05" zfar="60.0"/>
+  </visual>
+
+  <default>
+    <default class="arena_visual">
+      <geom group="2" contype="0" conaffinity="0" density="0" mass="0"/>
+    </default>
+    <default class="arena_collision">
+      <geom group="3" contype="1" conaffinity="1" condim="4"
+            friction="0.9 0.01 0.002" solref="0.005 1" solimp="0.95 0.99 0.001"
+            margin="0" gap="0" rgba="0.25 0.55 0.90 0.45"/>
+    </default>
+  </default>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.32 0.46 0.62" rgb2="0.06 0.09 0.14"
+             width="512" height="512"/>
+    <texture type="2d" name="groundplane" builtin="checker" mark="edge"
+             rgb1="0.18 0.27 0.36" rgb2="0.11 0.18 0.26" markrgb="0.72 0.76 0.80"
+             width="300" height="300"/>
+    <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="12 12" reflectance="0.18"/>
+    <material name="wall_mat" rgba="0.22 0.26 0.32 1.0" roughness="0.75"/>
+    <material name="static_cyl_mat" rgba="0.44 0.50 0.58 1.0" roughness="0.60"/>
+    <material name="static_box_mat" rgba="0.56 0.50 0.42 1.0" roughness="0.75"/>
+    <material name="dyn_obs_mat" rgba="0.72 0.46 0.24 1.0" roughness="0.50"/>
+  </asset>
+
+  <worldbody>
+    <light name="studio_key" pos="3 -4 10" dir="-0.25 0.35 -0.9"
+           diffuse="0.82 0.84 0.86" specular="0.22 0.22 0.22" directional="true" castshadow="true"/>
+    <light name="studio_fill" pos="-4 4 8" dir="0.3 -0.3 -0.9"
+           diffuse="0.35 0.40 0.48" specular="0.05 0.05 0.05" directional="true" castshadow="false"/>
+
+    <camera name="top_down" pos="0 0 16.0" quat="1 0 0 0" fovy="48"/>
+    <camera name="angled_overview" pos="0 -11.2 9.2" xyaxes="1 0 0 0 0.635 0.772" fovy="46"/>
+
+    <!-- 12m x 12m Showcase Floor (group 1) -->
+    <geom name="floor" type="plane" group="1" pos="0 0 0" size="8 8 0.05"
+          material="groundplane" condim="4" friction="0.9 0.01 0.002"
+          solref="0.005 1" solimp="0.95 0.99 0.001"/>
+
+    <!-- 0.45m Perimeter Walls (interior bounds: x, y in [-6.0, 6.0]) -->
+    <geom name="wall_north_vis" class="arena_visual" type="box" pos="0 6.1 0.225" size="6.2 0.1 0.225" material="wall_mat"/>
+    <geom name="wall_north_col" class="arena_collision" type="box" pos="0 6.1 0.225" size="6.2 0.1 0.225"/>
+
+    <geom name="wall_south_vis" class="arena_visual" type="box" pos="0 -6.1 0.225" size="6.2 0.1 0.225" material="wall_mat"/>
+    <geom name="wall_south_col" class="arena_collision" type="box" pos="0 -6.1 0.225" size="6.2 0.1 0.225"/>
+
+    <geom name="wall_east_vis" class="arena_visual" type="box" pos="6.1 0 0.225" size="0.1 6.0 0.225" material="wall_mat"/>
+    <geom name="wall_east_col" class="arena_collision" type="box" pos="6.1 0 0.225" size="0.1 6.0 0.225"/>
+
+    <geom name="wall_west_vis" class="arena_visual" type="box" pos="-6.1 0 0.225" size="0.1 6.0 0.225" material="wall_mat"/>
+    <geom name="wall_west_col" class="arena_collision" type="box" pos="-6.1 0 0.225" size="0.1 6.0 0.225"/>
+
+    <!-- Subtle intersection ring visual -->
+    <geom name="center_ring_vis" class="arena_visual" type="cylinder" pos="0 0 0.002" size="1.8 0.001" rgba="0.55 0.62 0.70 0.25"/>
+
+    <!-- ==================== STATIC OBSTACLES (4 sparse mocap) ==================== -->
+    <body name="obs_static_0" mocap="true" pos="2.0 2.0 0.28">
+      <geom name="obs_static_0_vis" class="arena_visual" type="cylinder" size="0.30 0.28" material="static_cyl_mat"/>
+      <geom name="obs_static_0_col" class="arena_collision" type="cylinder" size="0.30 0.28"/>
+    </body>
+    <body name="obs_static_1" mocap="true" pos="-2.0 2.0 0.28">
+      <geom name="obs_static_1_vis" class="arena_visual" type="cylinder" size="0.30 0.28" material="static_cyl_mat"/>
+      <geom name="obs_static_1_col" class="arena_collision" type="cylinder" size="0.30 0.28"/>
+    </body>
+    <body name="obs_static_2" mocap="true" pos="-2.0 -2.0 0.26">
+      <geom name="obs_static_2_vis" class="arena_visual" type="box" size="0.36 0.28 0.26" material="static_box_mat"/>
+      <geom name="obs_static_2_col" class="arena_collision" type="box" size="0.36 0.28 0.26"/>
+    </body>
+    <body name="obs_static_3" mocap="true" pos="2.0 -2.0 0.26">
+      <geom name="obs_static_3_vis" class="arena_visual" type="box" size="0.36 0.28 0.26" material="static_box_mat"/>
+      <geom name="obs_static_3_col" class="arena_collision" type="box" size="0.36 0.28 0.26"/>
+    </body>
+
+    <!-- ==================== DYNAMIC MOVING OBSTACLES (3 mocap) ==================== -->
+    <body name="obs_dyn_0" mocap="true" pos="-1.2 1.2 0.36">
+      <geom name="obs_dyn_0_vis" class="arena_visual" type="cylinder" size="0.22 0.36" material="dyn_obs_mat"/>
+      <geom name="obs_dyn_0_cap" class="arena_visual" type="sphere" pos="0 0 0.42" size="0.13" rgba="0.82 0.72 0.64 1"/>
+      <geom name="obs_dyn_0_col" class="arena_collision" type="cylinder" size="0.22 0.36"/>
+    </body>
+    <body name="obs_dyn_1" mocap="true" pos="1.2 -1.2 0.36">
+      <geom name="obs_dyn_1_vis" class="arena_visual" type="cylinder" size="0.22 0.36" material="dyn_obs_mat"/>
+      <geom name="obs_dyn_1_cap" class="arena_visual" type="sphere" pos="0 0 0.42" size="0.13" rgba="0.82 0.72 0.64 1"/>
+      <geom name="obs_dyn_1_col" class="arena_collision" type="cylinder" size="0.22 0.36"/>
+    </body>
+    <body name="obs_dyn_2" mocap="true" pos="1.2 1.2 0.36">
+      <geom name="obs_dyn_2_vis" class="arena_visual" type="cylinder" size="0.22 0.36" material="dyn_obs_mat"/>
+      <geom name="obs_dyn_2_cap" class="arena_visual" type="sphere" pos="0 0 0.42" size="0.13" rgba="0.82 0.72 0.64 1"/>
+      <geom name="obs_dyn_2_col" class="arena_collision" type="cylinder" size="0.22 0.36"/>
+    </body>
+  </worldbody>
+</mujoco>
