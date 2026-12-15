@@ -2,6 +2,8 @@
 
 ![Simulation Showcase](assets/screenshots/showcase.png)
 
+![TurtleBot3 Waffle Pi Close-Up](assets/screenshots/closeup.png)
+
 ## Description
 
 This repository contains a 7 robot crowd navigation simulation and ROS 2 Jazzy control stack built in MuJoCo using ROBOTIS TurtleBot3 Waffle Pi models. Seven differential drive robots move continuously between randomized waypoints inside a 12m x 12m enclosed arena populated with static obstacles and moving dynamic obstacles.
